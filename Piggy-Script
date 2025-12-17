@@ -1,0 +1,165 @@
+local Rayfield = loadstring(game:HttpGet('https://sirius.menu/rayfield'))()
+
+local Window = Rayfield:CreateWindow({
+   Name = "🐷 Piggy 🐷",
+   Icon = 0, -- Icon in Topbar. Can use Lucide Icons (string) or Roblox Image (number). 0 to use no icon (default).
+   LoadingTitle = "Piggy Script",
+   LoadingSubtitle = "by LSK_BrokenF1rewall",
+   ShowText = "Rayfield", -- for mobile users to unhide rayfield, change if you'd like
+   Theme = "Default", -- Check https://docs.sirius.menu/rayfield/configuration/themes
+
+   ToggleUIKeybind = "K", -- The keybind to toggle the UI visibility (string like "K" or Enum.KeyCode)
+
+   DisableRayfieldPrompts = false,
+   DisableBuildWarnings = false, -- Prevents Rayfield from warning when the script has a version mismatch with the interface
+
+   ConfigurationSaving = {
+      Enabled = true,
+      FolderName = nil, -- Create a custom folder for your hub/game
+      FileName = "Big Hub"
+   },
+
+   Discord = {
+      Enabled = true, -- Prompt the user to join your Discord server if their executor supports it
+      Invite = "SUxsnyRY", -- The Discord invite code, do not include discord.gg/. E.g. discord.gg/ ABCD would be ABCD
+      RememberJoins = true -- Set this to false to make them join the discord every time they load it up
+   },
+
+   KeySystem = true, -- Set this to true to use our key system
+   KeySettings = {
+      Title = "",
+      Subtitle = "Key System",
+      Note = " Discord:https://discord.gg/SUxsnyRY Join For The Key", -- Use this to tell the user how to get a key
+      FileName = "Key", -- It is recommended to use something unique as other scripts using Rayfield may overwrite your key file
+      SaveKey = true, -- The user's key will be saved, but if you change the key, they will be unable to use your script
+      GrabKeyFromSite = false, -- If this is true, set Key below to the RAW site you would like Rayfield to get the key from
+      Key = {"QWSAD!"} -- List of keys that will be accepted by the system, can be RAW file links (pastebin, github etc) or simple strings ("hello","key22")
+   }
+})
+
+Rayfield:Notify({
+   Title = "sucesfully executed",
+   Content = "https://discord.gg/SUxsnyRY",
+   Duration = 1,
+   Image = 4483362458,
+})
+
+
+local MainTab = Window:CreateTab("Home", 4483362458) -- Title, Image
+local MainSection = MainTab:CreateSection("Main")
+
+local Slider = MainTab:CreateSlider({
+   Name = "Walkspeed Changer",
+   Range = {0, 150},
+   Increment = 1,
+   Suffix = "Speed",
+   CurrentValue = 16,
+   Flag = "Slider1", -- A flag is the identifier for the configuration file, make sure every element has a different flag if you're using configuration saving to ensure no overlaps
+   Callback = function(Value)
+        game.Players.LocalPlayer.Character.Humanoid.WalkSpeed = (Value)
+   end,
+})
+
+local Button = MainTab:CreateButton({
+   Name = "Noclip",
+   Callback = function()
+        --[[
+	WARNING: Heads up! This script has not been verified by ScriptBlox. Use at your own risk!
+]]
+local Noclip = nil
+local Clip = nil
+
+function noclip()
+	Clip = false
+	local function Nocl()
+		if Clip == false and game.Players.LocalPlayer.Character ~= nil then
+			for _,v in pairs(game.Players.LocalPlayer.Character:GetDescendants()) do
+				if v:IsA('BasePart') and v.CanCollide and v.Name ~= floatName then
+					v.CanCollide = false
+				end
+			end
+		end
+		wait(0.21) -- basic optimization
+	end
+	Noclip = game:GetService('RunService').Stepped:Connect(Nocl)
+end
+
+function clip()
+	if Noclip then Noclip:Disconnect() end
+	Clip = true
+end
+
+noclip() -- to toggle noclip() and clip()
+   end,
+})
+
+local Button = Tab:CreateButton({
+   Name = "Spawn Keys",
+   Callback = function()
+          local PiggyGui = Instance.new("ScreenGui")
+PiggyGui.Name = "PiggyGui"
+PiggyGui.Parent = game.StarterGui
+local ScrollingFrame = Instance.new("ScrollingFrame", PiggyGui)
+ScrollingFrame.BackgroundColor3 = Color3.new(0.15, 0.15, 0.15)
+ScrollingFrame.Position = UDim2.new(0.08, 0, 0.42, 0)
+ScrollingFrame.Size = UDim2.new(0, 296, 0, 388)
+local PiggyGui = Instance.new("ScreenGui")
+PiggyGui.Name = "PiggyGui"
+PiggyGui.Parent = game.CoreGui
+local ScrollingFrame = Instance.new("ScrollingFrame", PiggyGui)
+ScrollingFrame.BackgroundColor3 = Color3.new(0.15, 0.15, 0.15)
+ScrollingFrame.Position = UDim2.new(0.08, 0, 0.42, 0)
+ScrollingFrame.Size = UDim2.new(0, 296, 0, 388)
+local UIGridLayout = Instance.new("UIGridLayout", ScrollingFrame)
+UIGridLayout.CellSize = UDim2.new(0,90,0,90)
+while wait(1) do
+local a = workspace:getDescendants()
+local items = {}
+local itemframes = ScrollingFrame:getChildren()
+for i=1,#itemframes do
+if itemframes[i].ClassName == "TextButton" then
+itemframes[i]:remove()
+end
+end
+for i=1,#a do
+if a[i].Name == "ItemPickupScript" and a[i].Parent:findFirstChild("ClickDetector") then
+table.insert(items, a[i].Parent)
+end
+end
+for i=1,#items do
+local ItemFrame = Instance.new("TextButton", ScrollingFrame)
+ItemFrame.Name = "ItemFrame"
+ItemFrame.BackgroundColor3 = Color3.new(1, 1, 1)
+ItemFrame.BackgroundTransparency = 0.95
+ItemFrame.Size = UDim2.new(0, 100, 0, 100)
+ItemFrame.Text = ""
+local View = Instance.new("ViewportFrame", ItemFrame)
+View.Name = "View"
+View.Size = UDim2.new(1,0,1,0)
+View.BackgroundTransparency = 1
+View.BorderSizePixel = 0
+local object = items[i]
+local viewportclone = object:Clone()
+viewportclone.Parent = View
+local cam = Instance.new("Camera", viewportclone)
+cam.CameraType = Enum.CameraType.Fixed
+local objectPosition = object.Position
+local cameraPosition = objectPosition + Vector3.new(0,3,0)
+cam.CoordinateFrame = CFrame.new(cameraPosition, objectPosition)
+View.CurrentCamera = cam
+ItemFrame.MouseButton1Down:connect(function()
+if items[i]:findFirstChild("ClickDetector") then
+local cpos = game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame
+wait(0.05)
+game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = items[i].CFrame
+wait(0.1)
+fireclickdetector(items[i].ClickDetector)
+wait(0.3)
+game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = cpos
+end
+end)
+end
+end
+   end,
+})
+
